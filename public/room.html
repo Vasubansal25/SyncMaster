@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Allocation - College Event</title>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        header {
+            background-color: #82c09a;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin: 0;
+            color: #376044;
+        }
+        .form-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .form-container label,
+        .form-container input,
+        .form-container button {
+            margin: 10px 5px;
+            padding: 10px;
+            font-size: 1rem;
+        }
+        .form-container input {
+            width: 200px;
+            font-size: 1rem;
+        }
+        .form-container button {
+            background-color: #5aa469;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .form-container button:hover {
+            background-color: #82c09a;
+        }
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+            justify-items: center;
+        }
+        .room {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .room.available {
+            background-color: green;
+            color: white;
+        }
+        .room.unavailable {
+            background-color: red;
+            color: white;
+        }
+        .room.selected {
+            background-color: #82c09a;
+            color: white;
+            border: 2px solid #fff;
+        }
+        .room:hover {
+            opacity: 0.8;
+        }
+        .confirmation-message {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #5aa469;
+            color: white;
+            font-weight: bold;
+            display: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Room Allocation for Events</h1>
+    </header>
+
+    <div class="form-container">
+        <label for="eventDate">Select Date: </label>
+        <input type="date" id="eventDate" required>
+        
+        <label for="eventTime">Select Time: </label>
+        <input type="time" id="eventTime" required>
+        
+        <button onclick="checkRoomAvailability()">Check Availability</button>
+    </div>
+
+    <div id="roomSelectionContainer" class="room-grid" style="display: none;">
+        <!-- Room grid will be generated here -->
+    </div>
+
+    <div id="confirmationMessage" class="confirmation-message">
+        Request Sent! The room has been successfully booked.
+    </div>
+
+    <script>
+        async function checkRoomAvailability() {
+            const eventDate = document.getElementById('eventDate').value;
+            const eventTime = document.getElementById('eventTime').value;
+
+            console.log('eventDate:', eventDate);
+            console.log('eventTime:', eventTime);
+
+            if (!eventDate || !eventTime) {
+                alert('Please select both date and time.');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/rooms?date=${eventDate}&time=${eventTime}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    updateRoomGrid(data.data); // Using the available data as the room grid.
+                } else {
+                    alert('Error fetching room data');
+                }
+            } catch (error) {
+                alert('Error fetching room availability');
+                console.error(error);
+            }
+        }
+
+        function updateRoomGrid(unavailableRooms) {
+            const roomSelectionContainer = document.getElementById('roomSelectionContainer');
+            roomSelectionContainer.innerHTML = ''; // Clear the grid
+
+            const blocks = ['A', 'B', 'C', 'D'];
+            const floors = [1, 2, 3, 4];
+            const roomsPerFloor = 22;
+
+            blocks.forEach(block => {
+                floors.forEach(floor => {
+                    for (let i = 1; i <= roomsPerFloor; i++) {
+                        const roomId = `${block}${floor}${i}`;
+                        const roomDiv = document.createElement('div');
+                        roomDiv.classList.add('room');
+                        roomDiv.id = roomId;
+                        roomDiv.innerText = roomId;
+
+                        if (unavailableRooms.includes(roomId)) {
+                            roomDiv.classList.add('unavailable');
+                        } else {
+                            roomDiv.classList.add('available');
+                            roomDiv.onclick = () => handleRoomSelection(roomDiv, roomId);
+                        }
+
+                        roomSelectionContainer.appendChild(roomDiv);
+                    }
+                });
+            });
+
+            document.getElementById('roomSelectionContainer').style.display = 'grid';
+        }
+
+        async function handleRoomSelection(roomDiv, roomId) {
+            if (roomDiv.classList.contains('unavailable')) {
+                alert('This room is not available at the selected time.');
+                return;
+            }
+
+            roomDiv.classList.toggle('selected');
+
+            const selectedRooms = document.querySelectorAll('.room.selected');
+            const confirmationMessage = document.getElementById('confirmationMessage');
+            if (selectedRooms.length > 0) {
+                confirmationMessage.style.display = 'block';
+                setTimeout(() => {
+                    confirmationMessage.style.display = 'none';
+                }, 3000);
+            } else {
+                confirmationMessage.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

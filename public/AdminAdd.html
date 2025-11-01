@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Raleway', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f7f6;
+      color: #333;
+    }
+
+    header {
+      background-color: #82c09a;
+      padding: 20px;
+      text-align: center;
+      color: white;
+      font-size: 2rem;
+    }
+
+    .form-container {
+      padding: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    input[type="text"], input[type="password"], select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.2rem;
+      background-color: #376044;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background-color: #82c09a;
+    }
+
+    .form-title {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #376044;
+    }
+
+    .section {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Admin Page</h1>
+  </header>
+
+  <div class="form-container">
+    <!-- Options to Create, Delete, or Update -->
+    <div>
+      <label for="actionType">Choose action:</label>
+      <select id="actionType" onchange="showActionForm()">
+        <option value="">Select Action</option>
+        <option value="create">Create ID</option>
+        <option value="delete">Delete ID</option>
+        <option value="update">Update ID</option>
+      </select>
+    </div>
+
+    <!-- Create ID Section -->
+    <div id="createSection" class="section">
+      <div class="form-title">Create New ID</div>
+      <div class="form-group">
+        <label for="role">Select Role</label>
+        <select id="role" onchange="showBranchOrClub()">
+          <option value="">Select Role</option>
+          <option value="hod">HOD</option>
+          <option value="dean">Dean</option>
+          <option value="president">Club President</option>
+        </select>
+      </div>
+
+      <div id="branchSection" class="form-group section">
+        <label for="branch">Select Branch</label>
+        <select id="branch">
+          <option value="CSE">CSE</option>
+          <option value="IT">IT</option>
+          <option value="CSE-AI">CSE-AI</option>
+          <option value="CSE-DS">CSE-DS</option>
+          <option value="CSE-IOT">CSE-IOT</option>
+        </select>
+      </div>
+
+      <div id="clubSection" class="form-group section">
+        <label for="club">Select Club</label>
+        <select id="club">
+          <!-- Clubs will be populated dynamically -->
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="newUsername">Username</label>
+        <input type="text" id="newUsername" placeholder="Enter username" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="newPassword">Password</label>
+        <input type="password" id="newPassword" placeholder="Enter password" required>
+      </div>
+
+      <button onclick="createId()">Create ID</button>
+    </div>
+
+    <!-- Delete ID Section -->
+    <div id="deleteSection" class="section">
+      <div class="form-title">Delete ID</div>
+      <div class="form-group">
+        <label for="deleteRole">Select Role</label>
+        <select id="deleteRole">
+          <option value="">Select Role</option>
+          <option value="hod">HOD</option>
+          <option value="dean">Dean</option>
+          <option value="president">Club President</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="deleteUsername">Username</label>
+        <input type="text" id="deleteUsername" placeholder="Enter username to delete" required>
+      </div>
+
+      <button onclick="deleteId()">Delete ID</button>
+    </div>
+
+    <!-- Update ID Section -->
+    <div id="updateSection" class="section">
+      <div class="form-title">Update ID</div>
+      <div class="form-group">
+        <label for="updateRole">Select Role</label>
+        <select id="updateRole">
+          <option value="">Select Role</option>
+          <option value="hod">HOD</option>
+          <option value="dean">Dean</option>
+          <option value="president">Club President</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="updateUsername">Username</label>
+        <input type="text" id="updateUsername" placeholder="Enter username to update" required>
+      </div>
+
+      <div class="form-group">
+        <label for="updatePassword">New Password</label>
+        <input type="password" id="updatePassword" placeholder="Enter new password" required>
+      </div>
+
+      <button onclick="updateId()">Update ID</button>
+    </div>
+  </div>
+
+  <script>
+    // Show the appropriate section based on the selected action
+    function showActionForm() {
+      const actionType = document.getElementById('actionType').value;
+      document.querySelectorAll('.section').forEach(section => section.style.display = 'none');
+      
+      if (actionType === 'create') {
+        document.getElementById('createSection').style.display = 'block';
+      } else if (actionType === 'delete') {
+        document.getElementById('deleteSection').style.display = 'block';
+      } else if (actionType === 'update') {
+        document.getElementById('updateSection').style.display = 'block';
+      }
+    }
+
+    // Show branch or club selection based on the role
+    function showBranchOrClub() {
+      const role = document.getElementById('role').value;
+      document.getElementById('branchSection').style.display = (role === 'hod') ? 'block' : 'none';
+      document.getElementById('clubSection').style.display = (role === 'president') ? 'block' : 'none';
+
+      if (role === 'president') {
+        fetchClubs();  // Fetch clubs dynamically if the role is 'president'
+      }
+    }
+
+    // Fetch clubs from the server
+    async function fetchClubs() {
+      try {
+        const response = await fetch('http://localhost:3000/api/clubs'); // Corrected API endpoint
+        const clubs = await response.json();
+
+        const clubSelect = document.getElementById('club');
+        clubSelect.innerHTML = '';  // Clear any existing options
+
+        if (clubs.success && clubs.data) {
+          clubs.data.forEach(club => {
+            const option = document.createElement('option');
+            option.value = club.clubName;
+            option.textContent = club.clubName;
+            clubSelect.appendChild(option);
+          });
+        } else {
+          console.error('No clubs found or error in response:', clubs.message);
+        }
+      } catch (error) {
+        console.error('Error fetching clubs:', error);
+      }
+    }
+
+    // Handle Create ID
+    async function createId() {
+      const role = document.getElementById('role').value;
+      const username = document.getElementById('newUsername').value;
+      const password = document.getElementById('newPassword').value;
+      const branch = document.getElementById('branch').value;
+      const club = document.getElementById('club').value;
+
+      if (role && username && password) {
+        const data = { role, username, password };
+
+        if (role === 'hod') {
+          data.branch = branch;
+        } else if (role === 'president') {
+          data.club = club;
+        }
+
+        try {
+          const response = await fetch('http://localhost:3000/admin/create', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data),
+          });
+
+          const result = await response.json();
+          alert(result.message);
+        } catch (error) {
+          alert('Error creating user');
+          console.error(error);
+        }
+      } else {
+        alert('Please fill in all fields.');
+      }
+    }
+
+    // Handle Delete ID
+    async function deleteId() {
+      const username = document.getElementById('deleteUsername').value;
+
+      if (username) {
+        try {
+          const response = await fetch('http://localhost:3000/admin/delete', {
+            method: 'DELETE',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ username }),
+          });
+
+          const result = await response.json();
+          alert(result.message);
+        } catch (error) {
+          alert('Error deleting user');
+          console.error(error);
+        }
+      } else {
+        alert('Please enter a username.');
+      }
+    }
+
+    // Handle Update ID
+    async function updateId() {
+      const username = document.getElementById('updateUsername').value;
+      const newPassword = document.getElementById('updatePassword').value;
+
+      if (username && newPassword) {
+        try {
+          const response = await fetch('http://localhost:3000/admin/update', {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ username, newPassword }),
+          });
+
+          const result = await response.json();
+          alert(result.message);
+        } catch (error) {
+          alert('Error updating user');
+          console.error(error);
+        }
+      } else {
+        alert('Please fill in all fields.');
+      }
+    }
+  </script>
+
+</body>
+</html>

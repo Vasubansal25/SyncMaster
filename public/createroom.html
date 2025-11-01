@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Room</title>
+</head>
+<body>
+    <h1>Add New Room</h1>
+    <form id="roomForm">
+        <label for="roomId">Room ID:</label>
+        <input type="text" id="roomId" name="roomId" required><br><br>
+
+        <label for="date">Date (YYYY-MM-DD):</label>
+        <input type="text" id="date" name="date" required><br><br>
+
+        <label for="time">Time (HH:MM):</label>
+        <input type="text" id="time" name="time" required><br><br>
+
+        <label for="purpose">Purpose:</label>
+        <input type="text" id="purpose" name="purpose" required><br><br>
+
+        <button type="submit">Add Room</button>
+    </form>
+
+    <script>
+        // Handle form submission
+        document.getElementById('roomForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const roomId = document.getElementById('roomId').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const purpose = document.getElementById('purpose').value;
+
+            const response = await fetch('/api/rooms/add', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    roomId,
+                    date,
+                    time,
+                    purpose,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                alert('Room added successfully!');
+            } else {
+                alert('Failed to add room: ' + data.error);
+            }
+        });
+    </script>
+</body>
+</html>

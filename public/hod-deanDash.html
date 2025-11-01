@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOD/Dean Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* General Styles */
+    body {
+      margin: 0;
+      font-family: 'Raleway', sans-serif;
+      background-color: #f4f7f6;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: #82c09a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin: 0;
+      color: #376044;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav button {
+      padding: 10px 20px;
+      margin: 5px;
+      background-color: #e8f5e9;
+      border: 1px solid #5aa469;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    nav button:hover {
+      background-color: #5aa469;
+      color: white;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      text-align: center;
+      color: #5a5a5a;
+      margin-bottom: 20px;
+    }
+
+    p {
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #666;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 250px;
+      height: 100%;
+      background-color: #376044;
+      color: white;
+      padding: 20px;
+      box-shadow: 4px 0 8px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+      overflow-y: auto;
+    }
+
+    .sidebar h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin: 15px 0;
+    }
+
+    .sidebar ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .sidebar ul li a:hover {
+      color: #82c09a;
+    }
+
+    main {
+      margin-left: 270px; /* Adjust content area to make space for the sidebar */
+      padding: 20px;
+      overflow-x: hidden; /* Prevent horizontal overflow */
+    }
+
+    /* Requests Section */
+    .requests-section, .attendance-section, .club-members-section {
+      margin: 20px 0;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .requests-table, .attendance-table, .club-members-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    .requests-table th, .attendance-table th, .club-members-table th {
+      background-color: #376044;
+      color: white;
+      padding: 10px;
+      text-align: left;
+    }
+
+    .requests-table td, .attendance-table td, .club-members-table td {
+      padding: 10px;
+      text-align: left;
+    }
+
+    .action-btn {
+      background-color: #82c09a;
+      color: white;
+      padding: 5px 10px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .action-btn:hover {
+      background-color: #5aa469;
+    }
+
+    /* Search Bar */
+    .search-container {
+      margin: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .search-bar {
+      padding: 10px;
+      font-size: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      width: 80%;
+    }
+
+    .search-bar:focus {
+      outline: none;
+      border-color: #82c09a;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HOD/Dean Dashboard</h1>
+  </header>
+
+  <div class="sidebar">
+    <h3>Dashboard</h3>
+    <ul>
+      <li><a href="#requests">Requests</a></li>
+      <li><a href="#attendance">Attendance</a></li>
+      <li><a href="#club-members">Club Members</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <section id="requests" class="requests-section">
+      <h2>Pending Requests</h2>
+      <h3>Club Registration Requests</h3>
+      <table class="requests-table">
+        <thead>
+          <tr>
+            <th>Club Name</th>
+            <th>Request Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Zen Club</td>
+            <td>2024-12-20</td>
+            <td><button class="action-btn">Accept</button><button class="action-btn">Reject</button></td>
+          </tr>
+          <tr>
+            <td>ISTE</td>
+            <td>2024-12-19</td>
+            <td><button class="action-btn">Accept</button><button class="action-btn">Reject</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Room Allocation Requests</h3>
+      <table class="requests-table">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Date & Time</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Live Music Fest</td>
+            <td>2024-12-22 10:00 AM</td>
+            <td><button class="action-btn">Accept</button><button class="action-btn">Reject</button></td>
+          </tr>
+          <tr>
+            <td>Poster Making</td>
+            <td>2024-12-23 2:00 PM</td>
+            <td><button class="action-btn">Accept</button><button class="action-btn">Reject</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="attendance" class="attendance-section">
+      <h2>Mark Attendance</h2>
+      <h3>Attendance for CSE Department</h3>
+      <div class="search-container">
+        <input type="text" id="search-student" class="search-bar" placeholder="Search Student by Name...">
+      </div>
+      <div>
+        <label for="year-select">Select Year:</label>
+        <select id="year-select">
+          <option value="1st">1st Year</option>
+          <option value="2nd">2nd Year</option>
+          <option value="3rd">3rd Year</option>
+          <option value="4th">4th Year</option>
+        </select>
+        <button class="action-btn">Load Attendance</button>
+      </div>
+      <table class="attendance-table" id="attendance-table">
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Branch</th>
+            <th>Roll Number</th>
+            <th>Attendance</th>
+          </tr>
+        </thead>
+        <tbody id="attendance-body">
+          <!-- Example Students -->
+          <tr>
+            <td>John Doe</td>
+            <td>CSE</td>
+            <td>101</td>
+            <td><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td>Jane Smith</td>
+            <td>CSE</td>
+            <td>102</td>
+            <td><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td>Michael Lee</td>
+            <td>IT</td>
+            <td>103</td>
+            <td><input type="checkbox"></td>
+          </tr>
+          <!-- Add 100+ more rows here -->
+        </tbody>
+      </table>
+    </section>
+
+    <section id="club-members" class="club-members-section">
+      <h2>Club Members</h2>
+      <h3>Zen Club Members</h3>
+      <div class="search-container">
+        <input type="text" id="search-member" class="search-bar" placeholder="Search Member by Name...">
+      </div>
+      <table class="club-members-table" id="club-members-table">
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Branch</th>
+            <th>Roll Number</th>
+          </tr>
+        </thead>
+        <tbody id="club-members-body">
+          <!-- Example Club Members -->
+          <tr>
+            <td>John Doe</td>
+            <td>CSE</td>
+            <td>101</td>
+          </tr>
+          <tr>
+            <td>Jane Smith</td>
+            <td>CSE</td>
+            <td>102</td>
+          </tr>
+          <tr>
+            <td>Michael Lee</td>
+            <td>IT</td>
+            <td>103</td>
+          </tr>
+          <!-- Add 100+ more rows here -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    // Handle selecting year and marking attendance (can be connected to backend)
+    const yearSelect = document.getElementById('year-select');
+    const loadAttendanceButton = document.querySelector('.attendance-section .action-btn');
+
+    loadAttendanceButton.addEventListener('click', function() {
+      const selectedYear = yearSelect.value;
+      console.log(`Loading attendance for ${selectedYear} year`);
+      // Here, fetch and display the attendance data for the selected year
+    });
+
+    // Search for students in attendance section
+    document.getElementById('search-student').addEventListener('input', function(event) {
+      const query = event.target.value.toLowerCase();
+      const rows = document.querySelectorAll('#attendance-table tbody tr');
+      
+      rows.forEach(row => {
+        const studentName = row.cells[0].textContent.toLowerCase();
+        if (studentName.includes(query)) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    });
+
+    // Search for club members
+    document.getElementById('search-member').addEventListener('input', function(event) {
+      const query = event.target.value.toLowerCase();
+      const rows = document.querySelectorAll('#club-members-table tbody tr');
+      
+      rows.forEach(row => {
+        const memberName = row.cells[0].textContent.toLowerCase();
+        if (memberName.includes(query)) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
